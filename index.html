@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Editor by Jan Steinhauer</title>
+    <link rel="stylesheet" href="./src/ui/layout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Top Bar -->
+        <header id="top-bar">
+            <div class="logo">PDF Editor <span class="author">by Jan Steinhauer</span></div>
+            <div class="toolbar-actions">
+                <button id="btn-open-pdf" class="btn primary">Open PDF</button>
+                <button id="btn-import-pdf" class="btn secondary" disabled>Import PDF</button>
+                <div class="divider"></div>
+                <button id="btn-undo" class="btn icon" aria-label="Undo" disabled title="Undo">↩</button>
+                <button id="btn-redo" class="btn icon" aria-label="Redo" disabled title="Redo">↪</button>
+                <div class="divider"></div>
+                <button id="btn-export-pdf" class="btn secondary" disabled>Export PDF</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div id="main-container">
+            <!-- Left Sidebar (Thumbnails) -->
+            <aside id="sidebar-left">
+                <div class="sidebar-header">
+                    <span>Pages</span>
+                </div>
+                <div id="thumbnails-list" class="thumbnails-container">
+                    <!-- Thumbnails inserted here -->
+                    <div class="empty-state">No PDF loaded</div>
+                </div>
+            </aside>
+
+            <!-- Main Viewer -->
+            <main id="main-viewer">
+                <div id="viewer-container">
+                    <!-- Canvas inserted here -->
+                    <div class="empty-state-large">
+                        <p>Open a PDF to start editing</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Panel (Actions) -->
+            <aside id="sidebar-right">
+                <div class="panel-section">
+                    <h3>Page Actions</h3>
+                    <button id="btn-delete-page" class="btn danger full-width" disabled>Delete Selected</button>
+                    <!-- Insert at position logic will be complex, maybe a modal or context dependent -->
+                    <button id="btn-rotate-page" class="btn secondary full-width" disabled>Rotate 90°</button>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Split / Export</h3>
+                    <button id="btn-split-pdf" class="btn secondary full-width" disabled>Split PDF...</button>
+                    <button id="btn-export-images" class="btn secondary full-width" disabled>Export as Images</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <!-- PDF.js Global Worker configuration will happen in main.js -->
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
