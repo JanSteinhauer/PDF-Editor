@@ -1,17 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Editor by Jan Steinhauer</title>
+    <title>PDF Editor - Free, Private & Online | Jan Steinhauer</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Free and private online PDF editor. Merge, split, rotate, rearrange, and delete PDF pages entirely in your browser. No file uploads required - 100% client-side processing.">
+    <meta name="keywords"
+        content="PDF Editor, Merge PDF, Split PDF, Rotate PDF, Free PDF Tool, Private PDF Editor, Client-side PDF, Online PDF Editor">
+    <meta name="author" content="Jan Steinhauer">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PDF Editor - Free, Private & Online">
+    <meta property="og:description"
+        content="Securely edit your PDFs in the browser. No upgrades, no watermarks, completely private.">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF Editor - Free, Private & Online">
+    <meta name="twitter:description"
+        content="Securely edit your PDFs in the browser. No upgrades, no watermarks, completely private.">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PDF Editor",
+      "operatingSystem": "Web Browser",
+      "applicationCategory": "ProductivityApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "A client-side PDF editor that allows users to merge, split, rotate, and rearrange PDF pages without uploading files to a server."
+    }
+    </script>
+
     <link rel="stylesheet" href="./src/ui/layout.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div id="app">
         <!-- Top Bar -->
         <header id="top-bar">
-            <div class="logo">PDF Editor <span class="author">by Jan Steinhauer</span></div>
+            <h1 class="logo">PDF Editor <span class="author">by Jan Steinhauer</span></h1>
             <div class="toolbar-actions">
                 <button id="btn-open-pdf" class="btn primary">Open PDF</button>
                 <button id="btn-import-pdf" class="btn secondary" disabled>Import PDF</button>
@@ -63,9 +103,10 @@
             </aside>
         </div>
     </div>
-    
+
     <!-- Scripts -->
     <!-- PDF.js Global Worker configuration will happen in main.js -->
     <script type="module" src="./main.js"></script>
 </body>
+
 </html>
